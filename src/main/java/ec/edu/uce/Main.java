@@ -24,12 +24,14 @@ public class Main {
         public int run(String... args) {
             System.out.println("Conexion a base de datos");
             Estudiante estudiante = new Estudiante();
+            estudiante.setCedula("174895236");
             estudiante.setNombre("Noemy");
             estudiante.setApellido("Velasco");
             estudiante.setGenero("Femenino");
             estudiante.setFechaNacimiento(java.time.LocalDate.of(2010, 7, 13));
 
             Estudiante estudiante1 = new Estudiante();
+            estudiante.setCedula("123456978");
             estudiante1.setNombre("Jacqueline");
             estudiante1.setApellido("Pulupa");
             estudiante1.setGenero("Femenino");
@@ -39,8 +41,8 @@ public class Main {
             estudianteService.guardar(estudiante1);
             System.out.println("Estudiante guardado correctamente" + estudiante1);
 
-           // Integer idGenerado = estudiante.getId();
-            //System.out.println("ID generado: " + idGenerado);
+            // Integer idGenerado = estudiante.getId();
+            // System.out.println("ID generado: " + idGenerado);
 
             // SELECCIONAR POR ID
             Estudiante estBuscado = estudianteService.seleccionarPorId(1);
@@ -55,6 +57,34 @@ public class Main {
             estudianteService.eliminar(1);
 
             System.out.println("Estudiante eliminado correctamente");
+
+            // EstudianteService estudianteService2 = new EstudianteService();
+            // SELECCIONAR TODOS
+
+            System.out.println("Lista de estudiantes:");
+
+            for (Estudiante e : estudianteService.seleccionarTodos()) {
+                System.out.println(e.getId() + " - " + e.getNombre());
+            }
+
+            // BUSCAR POR NOMBRE
+
+            System.out.println("Buscar por nombre:");
+
+            for (Estudiante e : estudianteService.seleccionarNombre("Jacqueline")) {
+                System.out.println(e.getId() + " - " + e.getNombre());
+            }
+
+            // BUSCAR POR CEDULA
+
+            Estudiante est = estudianteService.seleccionarPorCedula("174895236");
+
+            if (est != null) {
+                System.out.println(est.getNombre());
+            } else {
+                System.out.println("No se encontró estudiante");
+            }
+
             return 0;
 
         }

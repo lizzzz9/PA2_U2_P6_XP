@@ -19,6 +19,8 @@ public class Estudiante {
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "seq_estudiante_generator")
     @Column(name = "estu_id")
     private Integer id;
+    @Column(name = "estu_cedula")
+    private String cedula;
     @Column(name = "estu_nombre")
     private String nombre;
     @Column(name = "estu_apellido")
@@ -36,6 +38,14 @@ public class Estudiante {
 
     public void setId(Integer id) {
         this.id = id;
+    }
+
+    public String getCedula() {
+        return cedula;
+    }
+
+    public void setCedula(String cedula) {
+        this.cedula = cedula;
     }
 
     public String getNombre() {
@@ -69,5 +79,13 @@ public class Estudiante {
     public void setGenero(String genero) {
         this.genero = genero;
     }
+
+    @Override
+    public String toString() {
+        return "Estudiante [id=" + id + ", cedula=" + cedula + ", nombre=" + nombre + ", apellido=" + apellido
+                + ", fechaNacimiento=" + fechaNacimiento + ", genero=" + genero + "]";
+    }
+
+    
 
 }
