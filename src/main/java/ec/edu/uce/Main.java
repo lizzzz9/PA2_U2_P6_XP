@@ -98,21 +98,30 @@ public class Main {
             for (Estudiante e : estudianteService.seleccionarPorGenero("Femenino")) {
                 System.out.println(e.getId() + " - " + e.getNombre());
             }
-             // BUSCAR POR APELLIDO
+            // BUSCAR POR APELLIDO
             System.out.println("Buscar por apellido:");
 
             for (Estudiante e : estudianteService.seleccionarPorApellido("Pulupa")) {
                 System.out.println(e.getId() + " - " + e.getNombre());
             }
-             // BUSCAR POR RANGO FECHAS
- /*          System.out.println("Buscar por rango fecha:");
+            // BUSCAR POR RANGO FECHAS
+            /*
+             * System.out.println("Buscar por rango fecha:");
+             * 
+             * for (Estudiante e :
+             * estudianteService.seleccionarPorRangoFechas("01/01/2000","01/01/2001")) {
+             * System.out.println(e.getId() + " - " + e.getNombre());
+             * }
+             * 
+             */
+            // SELECCIONAR TODOS
+            System.out.println("Selecionar Todos Native:");
 
-            for (Estudiante e : estudianteService.seleccionarPorRangoFechas("01/01/2000","01/01/2001")) {
+            for (Estudiante e : estudianteService.seleccionarTodosNative()) {
                 System.out.println(e.getId() + " - " + e.getNombre());
             }
-           
-           */
-           return 0;
+
+            return 0;
 
         }
     }

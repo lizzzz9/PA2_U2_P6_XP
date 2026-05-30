@@ -58,9 +58,9 @@ public class EstudianteService {
     public List<Estudiante> seleccionarPorRangoFechas(LocalDate fechaInicio, LocalDate fechaFin) {
         return this.estudianteRepository.seleccionarPorRangoFechas(fechaInicio, fechaFin);
     }
-
-    public Long seleccionarContar(){
-        return 
+    public List <Estudiante> seleccionarTodosNative(){
+        return this.estudianteRepository.seleccionarTodosNative();
     }
+
 
 }
