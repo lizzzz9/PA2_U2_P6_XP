@@ -76,16 +76,43 @@ public class Main {
             }
 
             // BUSCAR POR CEDULA
+            /*
+             * Estudiante est = estudianteService.seleccionarPorCedula("174895236");
+             * 
+             * if (est != null) {
+             * System.out.println(est.getNombre());
+             * } else {
+             * System.out.println("No se encontró estudiante");
+             * }
+             */
+            // BUSCAR POR GENERO
+            System.out.println("Buscar por genero:");
 
-            Estudiante est = estudianteService.seleccionarPorCedula("174895236");
-
-            if (est != null) {
-                System.out.println(est.getNombre());
-            } else {
-                System.out.println("No se encontró estudiante");
+            for (Estudiante e : estudianteService.seleccionarPorGenero("Femenino")) {
+                System.out.println(e.getId() + " - " + e.getNombre());
             }
 
-            return 0;
+            // BUSCAR POR GENERO TYPED
+            System.out.println("Buscar por genero Typed:");
+
+            for (Estudiante e : estudianteService.seleccionarPorGenero("Femenino")) {
+                System.out.println(e.getId() + " - " + e.getNombre());
+            }
+             // BUSCAR POR APELLIDO
+            System.out.println("Buscar por apellido:");
+
+            for (Estudiante e : estudianteService.seleccionarPorApellido("Pulupa")) {
+                System.out.println(e.getId() + " - " + e.getNombre());
+            }
+             // BUSCAR POR RANGO FECHAS
+ /*          System.out.println("Buscar por rango fecha:");
+
+            for (Estudiante e : estudianteService.seleccionarPorRangoFechas("01/01/2000","01/01/2001")) {
+                System.out.println(e.getId() + " - " + e.getNombre());
+            }
+           
+           */
+           return 0;
 
         }
     }
