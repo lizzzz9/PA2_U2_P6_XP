@@ -28,7 +28,14 @@ public interface EstudianteRepository {
 
     public List<Estudiante> seleccionarPorRangoFechas(LocalDate fechaInicio, LocalDate fechaFin);
 
-    public Long seleccionarContar();
+    public Long contarEstudiantes();
 
-    public List <Estudiante> seleccionarTodosNative();
+    public List<Estudiante> seleccionarTodosNative();
+
+    public List<Estudiante> seleccionarTodosCriteria();
+
+    public List<Estudiante> seleccionarNombreCriteria(String nombre);
+    
+    public List<Estudiante> seleccionarDinamicoCriteria(String nombre,String apellido);
+    
 }

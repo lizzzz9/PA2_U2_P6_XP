@@ -15,12 +15,10 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "estudiante")
 @NamedQueries({
-        @NamedQuery(name = "Estudiante.buscarPorGenero", query= "SELECT e FROM Estudiante e WHERE e.genero = :genero"),
-        @NamedQuery(name = "Estudiante.buscarPorApellido", query= "SELECT e FROM Estudiante e WHERE e.apellido = :apellido"),
-        @NamedQuery(name = "Estudiante.buscarPorRangoFecha", query= "SELECT e FROM Estudiante e WHERE e.fechaNacimiento BETWEEN :inicio AND :fin"),
-        @NamedQuery(name = "Estudiante.contar", query= "SELECT e FROM Estudiante e WHERE e.apellido = :apellido")
-
-
+        @NamedQuery(name = "Estudiante.buscarPorGenero", query = "SELECT e FROM Estudiante e WHERE e.genero = :genero"),
+        @NamedQuery(name = "Estudiante.buscarPorApellido", query = "SELECT e FROM Estudiante e WHERE e.apellido = :apellido"),
+        @NamedQuery(name = "Estudiante.buscarPorRangoFecha", query = "SELECT e FROM Estudiante e WHERE e.fechaNacimiento BETWEEN :inicio AND :fin"),
+        @NamedQuery(name = "Estudiante.contar", query = "SELECT COUNT(e) FROM Estudiante e")
 
 })
 
@@ -97,7 +95,5 @@ public class Estudiante {
         return "Estudiante [id=" + id + ", cedula=" + cedula + ", nombre=" + nombre + ", apellido=" + apellido
                 + ", fechaNacimiento=" + fechaNacimiento + ", genero=" + genero + "]";
     }
-
-    
 
 }

@@ -1,5 +1,7 @@
 package ec.edu.uce;
 
+import java.time.LocalDate;
+
 import ec.edu.uce.application.service.EstudianteService;
 import ec.edu.uce.domain.model.Estudiante;
 
@@ -103,22 +105,60 @@ public class Main {
 
             for (Estudiante e : estudianteService.seleccionarPorApellido("Pulupa")) {
                 System.out.println(e.getId() + " - " + e.getNombre());
+
+                // BUSCAR POR RANGO FECHAS
+                System.out.println("Buscar por rango fecha:");
+                LocalDate fechaInicio = LocalDate.parse("2000-01-01");
+                LocalDate fechaFin = LocalDate.parse("2001-01-01");
+                for (Estudiante es : estudianteService.seleccionarPorRangoFechas(fechaInicio, fechaFin)) {
+
+                    System.out.println(es);
+                }
+                // CONTAR ESTUDIANTES
+                System.out.println("\nContar estudiantes:");
+
+                Long total = estudianteService.contarEstudiantes();
+                System.out.println("El total de estudiantes registrados es: " + total);
             }
-            // BUSCAR POR RANGO FECHAS
-            /*
-             * System.out.println("Buscar por rango fecha:");
-             * 
-             * for (Estudiante e :
-             * estudianteService.seleccionarPorRangoFechas("01/01/2000","01/01/2001")) {
-             * System.out.println(e.getId() + " - " + e.getNombre());
-             * }
-             * 
-             */
-            // SELECCIONAR TODOS
+            // SELECCIONAR TODOS NATIVE
             System.out.println("Selecionar Todos Native:");
 
             for (Estudiante e : estudianteService.seleccionarTodosNative()) {
                 System.out.println(e.getId() + " - " + e.getNombre());
+            }
+            System.out.println("------------ CRITERIA API QUERY---------------");
+            // SELECCIONAR TODOS CRITERIA
+            System.out.println("Selecionar Todos Criteria:");
+
+            for (Estudiante e : estudianteService.seleccionarTodosCriteria()) {
+                System.out.println(e);
+            }
+
+            System.out.println("Seleccionar Nombre Criteria");
+            for (Estudiante e : estudianteService.seleccionarNombreCriteria("Noemi")) {
+                System.out.println(e);
+            }
+
+            System.out.println("Selecionar Dinamico Criteria:");
+            System.out.println("CASO 1.dos condiciones validas");
+            for (Estudiante e : estudianteService.seleccionarDinamicoCriteria("Noemy", "Velasco")) {
+
+                System.out.println(e);
+            }
+            System.out.println("CASO 2.nombre valida,apellido null");
+            for (Estudiante e : estudianteService.seleccionarDinamicoCriteria("Jacqueline", null)) {
+
+                System.out.println(e);
+            }
+            System.out.println("CASO 3.nombre null,apellido valido");
+            for (Estudiante e : estudianteService.seleccionarDinamicoCriteria(null, "Pulupa")) {
+
+                System.out.println(e);
+            }
+            System.out.println("CASO 4.nombre null,apellido null");
+            for (Estudiante e : estudianteService.seleccionarDinamicoCriteria(null, null)) {
+
+                System.out.println(e);
             }
 
             return 0;

@@ -58,9 +58,26 @@ public class EstudianteService {
     public List<Estudiante> seleccionarPorRangoFechas(LocalDate fechaInicio, LocalDate fechaFin) {
         return this.estudianteRepository.seleccionarPorRangoFechas(fechaInicio, fechaFin);
     }
-    public List <Estudiante> seleccionarTodosNative(){
+
+    public Long contarEstudiantes() {
+        return this.estudianteRepository.contarEstudiantes();
+    }
+
+    public List<Estudiante> seleccionarTodosNative() {
         return this.estudianteRepository.seleccionarTodosNative();
     }
 
+    // Criteria API QUERY
+    public List<Estudiante> seleccionarTodosCriteria() {
+        return this.estudianteRepository.seleccionarTodosCriteria();
+    }
+
+    public List<Estudiante> seleccionarNombreCriteria(String nombre) {
+        return this.estudianteRepository.seleccionarNombreCriteria(nombre);
+
+    }
+    public List<Estudiante> seleccionarDinamicoCriteria(String nombre, String apellido) {
+        return this.estudianteRepository.seleccionarDinamicoCriteria(nombre, apellido);
+    }
 
 }

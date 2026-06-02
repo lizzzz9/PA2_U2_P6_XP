@@ -1,6 +1,7 @@
 package ec.edu.uce.infrastructure.repository;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 import ec.edu.uce.domain.model.Estudiante;
@@ -10,6 +11,10 @@ import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import jakarta.transaction.Transactional;
 
 @ApplicationScoped
@@ -49,7 +54,6 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
         if (est != null) {
             this.em.remove(est);
         }
-
     }
 
     // 1.Query(JPQL Query)
@@ -73,9 +77,7 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
 
         TypedQuery<Estudiante> miQuery = this.em.createQuery("SELECT e FROM Estudiante e WHERE e.cedula = :cedula",
                 Estudiante.class);
-
         miQuery.setParameter("cedula", cedula);
-
         return miQuery.getResultList().getLast();
     }
     // 1.2 NamedQuery
@@ -99,31 +101,85 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
         TypedQuery<Estudiante> myQuery = this.em.createNamedQuery("Estudiante.buscarPorApellido", Estudiante.class);
         myQuery.setParameter("apellido", apellido);
         return myQuery.getResultList();
-
     }
 
     @Override
     public List<Estudiante> seleccionarPorRangoFechas(LocalDate fechaInicio, LocalDate fechaFin) {
         TypedQuery<Estudiante> myQuery = this.em.createNamedQuery("Estudiante.buscarPorRangoFecha", Estudiante.class);
-        myQuery.setParameter("inicio ", fechaInicio);
-        myQuery.setParameter("fin ", fechaFin);
+        myQuery.setParameter("inicio", fechaInicio);
+        myQuery.setParameter("fin", fechaFin);
         return myQuery.getResultList();
     }
 
     @Override
-    public Long seleccionarContar() {
-        TypedQuery<Long> myQuery = this.em.createNamedQuery("Estudiante.contar",Long.class );
-        //return myQuery.getResultList();
-        return null;
-    
+    public Long contarEstudiantes() {
+        TypedQuery<Long> myQuery = this.em.createNamedQuery("Estudiante.contar", Long.class);
+        return myQuery.getSingleResult();
     }
 
-    //NATIVE QUERY
+    // NATIVE QUERY
     @Override
     @SuppressWarnings("unchecked")
     public List<Estudiante> seleccionarTodosNative() {
-        Query myQuery = this.em.createNativeQuery("SELECT *FROM estudiante",Estudiante.class);
+        Query myQuery = this.em.createNativeQuery("SELECT *FROM estudiante", Estudiante.class);
         return myQuery.getResultList();
+    }
+
+    @Override
+    public List<Estudiante> seleccionarTodosCriteria() {
+        // crea una instancia de la clase que va ha ser la encargada de esta
+        // construccion
+        CriteriaBuilder cb = this.em.getCriteriaBuilder();
+
+        // Definir el tipo que objeto que va ha retornar mi consulta
+
+        CriteriaQuery<Estudiante> myQuery = cb.createQuery(Estudiante.class);
+        // Se define las entidades del FROM
+        Root<Estudiante> root = myQuery.from(Estudiante.class);
+
+        // defino con que tipo de sql voy a trabajar en este caso un SELECT
+        myQuery.select(root);
+
+        // hasta aqui terminamos de construir mi Query
+
+        // myQuery lo transformo a un Query ejecutable
+        TypedQuery<Estudiante> query = this.em.createQuery(myQuery);
+        return query.getResultList();
+    }
+
+    @Override
+    public List<Estudiante> seleccionarNombreCriteria(String nombre) {
+        CriteriaBuilder cb = this.em.getCriteriaBuilder();
+        CriteriaQuery<Estudiante> myQuery = cb.createQuery(Estudiante.class);
+        Root<Estudiante> root = myQuery.from(Estudiante.class);
+        // WHERE e.nombre = 'Ximena'
+        // equal Que voy a comparar
+        // EQUAL 2. Contra que voy a comparar
+        Predicate p1 = cb.equal(root.get("nombre"), nombre);
+        myQuery.select(root).where(p1);
+        TypedQuery<Estudiante> query = this.em.createQuery(myQuery);
+        return query.getResultList();
+    }
+
+    @Override
+    public List<Estudiante> seleccionarDinamicoCriteria(String nombre, String apellido) {
+        CriteriaBuilder cb = this.em.getCriteriaBuilder();
+        CriteriaQuery<Estudiante> myQuery = cb.createQuery(Estudiante.class);
+        Root<Estudiante> root = myQuery.from(Estudiante.class);
+
+        List<Predicate> condiciones = new ArrayList<>();
+        if (nombre != null) {
+            Predicate p1 = cb.equal(root.get("nombre"), nombre);
+            condiciones.add(p1);
+        }
+        if (apellido != null) {
+            Predicate p2 = cb.equal(root.get("apellido"), apellido);
+            condiciones.add(p2);
+        }
+        myQuery.select(root).where(condiciones);
+        TypedQuery<Estudiante> query = this.em.createQuery(myQuery);
+        return query.getResultList();
+
     }
 
 }
