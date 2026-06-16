@@ -3,9 +3,7 @@ package ec.edu.uce.application.service;
 import java.time.LocalDate;
 import java.util.List;
 
-import ec.edu.uce.domain.model.Ciudadano;
 import ec.edu.uce.domain.model.Estudiante;
-import ec.edu.uce.domain.repository.CiudadanoRepository;
 import ec.edu.uce.domain.repository.EstudianteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
@@ -15,8 +13,6 @@ import jakarta.inject.Inject;
 public class EstudianteService {
     @Inject
     private EstudianteRepository estudianteRepository;
-    @Inject
-    private CiudadanoRepository ciudadanoRepository;
 
     public void guardar(Estudiante estudiante) {
         this.estudianteRepository.crear(estudiante);
@@ -83,10 +79,6 @@ public class EstudianteService {
 
     public List<Estudiante> seleccionarDinamicoCriteria(String nombre, String apellido) {
         return this.estudianteRepository.seleccionarDinamicoCriteria(nombre, apellido);
-    }
-
-    public void insertar(Ciudadano ciudadano) {
-        this.ciudadanoRepository.insertar(ciudadano);
     }
 
 }
