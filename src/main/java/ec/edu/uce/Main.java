@@ -1,10 +1,15 @@
 package ec.edu.uce;
 
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
 import ec.edu.uce.application.service.CiudadanoService;
+import ec.edu.uce.application.service.ClienteService;
 import ec.edu.uce.application.service.EmpleadoService;
 import ec.edu.uce.application.service.EstudianteService;
-import ec.edu.uce.domain.model.Ciudadano;
-import ec.edu.uce.domain.model.Empleado;
+import ec.edu.uce.domain.model.Cliente;
+import ec.edu.uce.domain.model.Pedido;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -20,27 +25,31 @@ public class Main {
 
     public static class App implements QuarkusApplication {
         @Inject
-        EstudianteService estudianteService;
-        @Inject
-        CiudadanoService ciudadanoService;
-        @Inject
-        EmpleadoService empleadoService;
+        private ClienteService clienteService;
 
         @Override
         public int run(String... args) {
-            System.out.println("Conexion a base de datos");
+            Cliente c = new Cliente();
+            c.setNombre("Lizbeth");
+            c.setCedula("1725549297");
 
-            Ciudadano c = new Ciudadano();
-            c.setNombre("Juan");
-            c.setFechaNacimiento(java.time.LocalDateTime.of(2004, 9, 8, 0, 0, 0));
-            
-            System.out.println("Conexion a base de datos de entidad empleado");
-            Empleado empleado = new Empleado();
-            // empleado.setCiudadano(ciudadano);
-            empleado.setSalario(null);
-            empleado.setFechaIngreso(java.time.LocalDateTime.of(2026, 5, 12, 0, 0));
-            empleadoService.insertar(empleado);
-            System.out.println("Empleado guardado correctamente" + empleado);
+            Pedido p1 = new Pedido();
+            p1.setTotal(Double.valueOf(10));
+            p1.setCliente(c);
+            p1.setFecha(LocalDate.of(2026, 10, 10));
+
+            Pedido p2 = new Pedido();
+            p1.setTotal(Double.valueOf(100));
+            p1.setCliente(c);
+            p1.setFecha(LocalDate.of(2026, 1, 5));
+
+            List<Pedido> pedidos = new ArrayList<>();
+            pedidos.add(p1);
+            pedidos.add(p2);
+
+            c.setPedidos(pedidos);
+
+            clienteService.crear(c);
 
             return 0;
         }
