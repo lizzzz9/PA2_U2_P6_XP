@@ -4,10 +4,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-import ec.edu.uce.application.service.CiudadanoService;
 import ec.edu.uce.application.service.ClienteService;
-import ec.edu.uce.application.service.EmpleadoService;
-import ec.edu.uce.application.service.EstudianteService;
 import ec.edu.uce.domain.model.Cliente;
 import ec.edu.uce.domain.model.Pedido;
 import io.quarkus.runtime.Quarkus;
